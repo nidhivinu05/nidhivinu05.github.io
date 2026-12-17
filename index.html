@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nidhi Vinod · Product Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Jost:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bold, warm, playful but professional; a portfolio that moves when you do.
+   IDEA: a sunny Italian table: rust sauce, butter gingham, navy-rimmed plates, as poster blocks.
+   PICTURE: an interactive name that reacts to the cursor, plus three working product prototypes.
+   COLOUR and TYPE: rust #BA3801, butter #FFEC89, navy #4A69B3 on cream; Bowlby One + Jost + Instrument Serif.
+   LAYOUT: hero, marquee, about, experience timeline, skills bento, case studies with live demos, contact. */
+:root{color-scheme:light dark;
+--rust:#BA3801;--butter:#FFEC89;--navy:#4A69B3;--deep:#1E2A4A;--paper:#FFF8E7;
+--bg:light-dark(#FFF8E7,#12172a);--ink:light-dark(#1E2A4A,#FFF3D6);--muted:light-dark(#5b6580,#b8bfd6);
+--card:light-dark(#ffffff,#1b2240);--line:light-dark(#1E2A4A1f,#FFF3D624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{position:relative;padding:clamp(64px,9vw,128px) max(5vw,18px);overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.fat{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:-.01em;margin:0}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.kick{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.32em;text-transform:lowercase;margin-bottom:14px}
+h2.fat{font-size:clamp(36px,5.6vw,74px);text-wrap:balance}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:600 16px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,translate .25s}
+.btn.fill{background:var(--deep);border-color:var(--deep);color:var(--butter)}
+.btn.rust{background:var(--rust);border-color:var(--rust);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.fill:hover,.btn.rust:hover{background:var(--butter);color:var(--deep);border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+
+/* cursor */
+.cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:50%;translate:-50% -50%}
+.cur{width:10px;height:10px;background:var(--rust)}
+.ring{width:42px;height:42px;border:2px solid var(--navy);transition:width .25s,height .25s,background .25s,border-color .25s;display:grid;place-items:center;font:600 11px Jost,sans-serif;color:#fff;letter-spacing:.08em}
+.ring.big{width:54px;height:54px;border-color:var(--rust);background:#BA380110}
+.spark{position:fixed;pointer-events:none;z-index:99;translate:-50% -50%;animation:fall .9s ease-out forwards}
+@keyframes fall{to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(.2)}}
+@media(pointer:coarse){.cur,.ring{display:none}}
+@media(pointer:fine){body,a,button{cursor:none}input[type=range]{cursor:none}}
+.ripple{position:fixed;pointer-events:none;z-index:99;width:16px;height:16px;border-radius:50%;border:3px solid var(--rust);translate:-50% -50%;animation:rip .7s ease-out forwards}
+@keyframes rip{to{width:120px;height:120px;opacity:0}}
+
+/* progress + nav */
+.prog{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--rust);transform-origin:0 50%;scale:0 1;z-index:60}
+nav{position:fixed;top:14px;left:max(3vw,12px);right:max(3vw,12px);z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+nav>*{pointer-events:auto}
+.logo{font:400 22px "Bowlby One",sans-serif;text-decoration:none;background:var(--deep);color:var(--butter);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:rotate .5s}
+.logo:hover{rotate:360deg}
+.links{display:flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:9px 15px;border-radius:999px;color:#fff8e7;text-decoration:none;font-size:14.5px;font-weight:500;transition:background .25s,color .25s}
+.links a:hover,.links a.on{background:var(--butter);color:var(--deep)}
+
+/* hero */
+.hero{background:var(--butter);color:var(--deep);min-height:100vh;display:grid;align-items:center;padding-top:120px}
+.gingham{position:absolute;inset:0;opacity:.32;background:
+ linear-gradient(90deg,#ffffff00 50%,#ffffffaa 50%) 0 0/56px 56px,
+ linear-gradient(#ffffff00 50%,#f3d65a66 50%) 0 0/56px 56px;mask:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{width:100%}
+.hi{font-size:clamp(18px,2vw,22px);font-weight:500;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hi .dot{width:12px;height:12px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 0 #BA380188;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px #BA380100}}
+.name{font-size:clamp(58px,15.6vw,232px);line-height:.86;margin:18px 0 6px;color:var(--deep);user-select:none}
+.name .ln{display:block;white-space:nowrap}
+.name .ch{display:inline-block;transition:color .3s;will-change:transform}
+.name .ch.r{color:var(--rust)}
+.role{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;font-size:clamp(20px,2.6vw,32px);margin-top:12px}
+.role b{font-weight:600}
+.typer{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(26px,3.4vw,44px);color:var(--rust);min-height:1.2em}
+.typer::after{content:"";display:inline-block;width:3px;height:.9em;background:var(--rust);margin-left:4px;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.shape{position:absolute;z-index:1;pointer-events:none;will-change:transform}
+.shape svg{display:block;width:100%;height:auto}
+.sh1{width:clamp(120px,16vw,240px);right:6%;top:16%}
+.sh2{width:clamp(70px,9vw,130px);right:24%;bottom:14%}
+.sh3{width:clamp(90px,12vw,170px);right:3%;bottom:10%}
+.sh4{width:clamp(44px,5vw,70px);left:46%;top:18%}
+.sh5{width:clamp(150px,20vw,300px);left:-40px;bottom:-30px;opacity:.9}
+.scrollcue{position:absolute;left:50%;bottom:24px;translate:-50% 0;z-index:3;font-size:13px;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scrollcue i{width:2px;height:34px;background:var(--deep);transform-origin:top;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{scale:1 0}50%{scale:1 1}100%{scale:1 0;transform-origin:bottom}}
+
+/* marquee */
+.marq{background:var(--rust);color:#fff;overflow:hidden;padding:16px 0;border-block:3px solid var(--deep);rotate:-1.2deg;margin:-14px 0;position:relative;z-index:5;width:104%;left:-2%}
+.marq.alt{background:var(--navy);rotate:1deg}
+.track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marq.alt .track{animation-direction:reverse}
+.track span{font:400 clamp(20px,2.6vw,30px) "Bowlby One",sans-serif;padding-right:28px;white-space:nowrap}
+.track span i{font-style:normal;color:var(--butter);padding-left:28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reveal */
+.rv{opacity:0;translate:0 34px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;translate:0 0}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.split .w>span{display:inline-block;translate:0 110%;transition:translate .8s cubic-bezier(.2,.8,.2,1)}
+.split.in .w>span{translate:0 0}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,6vw,90px);align-items:start}
+.big{font-size:clamp(34px,4.6vw,62px);line-height:1.02;margin:0}
+.big .it{color:var(--rust);font-size:1.12em}
+.about p{margin:0 0 16px;max-width:600px}
+.facts{display:grid;gap:12px;margin-top:26px}
+.fact{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:14px 18px;border-radius:18px;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:translate .25s,box-shadow .25s}
+.fact:hover{translate:-3px -3px;box-shadow:8px 8px 0 var(--rust)}
+.fact b{font-size:13px;letter-spacing:.2em;text-transform:lowercase;color:var(--rust)}
+.pf.me{max-width:340px;margin:10px auto 0}.pf.me .im{aspect-ratio:4/4.6}
+.badge{position:absolute;right:-6px;top:-30px;z-index:3;width:150px;aspect-ratio:1;animation:rot 16s linear infinite;z-index:0;opacity:.95}
+.badge text{font:600 15px Jost,sans-serif;letter-spacing:4px}
+@keyframes rot{to{rotate:360deg}}
+
+/* experience */
+.exp{background:var(--navy);color:#fff}
+.exp .kick{color:var(--butter)}
+.tline{position:relative;margin-top:48px;padding-left:44px}
+.tline .rail{position:absolute;left:12px;top:6px;bottom:6px;width:4px;border-radius:4px;background:#ffffff33;overflow:hidden}
+.tline .rail i{position:absolute;inset:0;background:var(--butter);transform-origin:top;scale:1 var(--p,0)}
+.job{position:relative;margin-bottom:30px}
+.job::before{content:"";position:absolute;left:-41px;top:22px;width:22px;height:22px;border-radius:50%;background:var(--butter);border:4px solid var(--navy);box-shadow:0 0 0 3px var(--butter)}
+.jcard{background:#fff8e7;color:var(--deep);border-radius:26px;padding:clamp(20px,3vw,34px);border:3px solid var(--deep);box-shadow:10px 10px 0 var(--deep)}
+.jtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.jtop h3{font:400 clamp(26px,3.4vw,40px)/1 "Bowlby One",sans-serif;margin:0}
+.jtop .co{font-size:19px;font-weight:600;margin-top:6px}
+.now{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--rust);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.now i{width:8px;height:8px;border-radius:50%;background:var(--butter);animation:pulse 2s infinite}
+.jsub{color:#4b5677;margin:10px 0 18px;max-width:760px}
+.duties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.duties li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:16px;background:#fff;border:1.5px solid #1E2A4A1a;transition:background .25s,translate .25s}
+.duties li:hover{background:var(--butter);translate:0 -3px}
+.duties li svg{width:44px;height:44px}
+.duties b{display:block;font-size:16.5px;line-height:1.25;margin-bottom:2px}
+.duties span{font-size:15px;color:#4b5677;line-height:1.45}
+.learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.learn span{padding:6px 13px;border-radius:999px;border:1.5px solid var(--deep);font-size:14px;font-weight:500}
+.edu{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding:22px 26px;border-radius:22px;border:2px dashed #ffffff88}
+.edu h3{margin:0;font:400 clamp(20px,2.4vw,28px)/1.1 "Bowlby One",sans-serif}
+.edu p{margin:4px 0 0;color:#dfe6fb}
+.edu .yrs{font:400 clamp(28px,4vw,48px)/1 "Bowlby One",sans-serif;color:var(--butter)}
+
+/* skills bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px;perspective:1000px}
+.tile{position:relative;border-radius:26px;padding:24px;border:2.5px solid var(--deep);overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out;color:var(--deep)}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#ffffff66,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover::after{opacity:1}
+.tile h3{font:400 clamp(24px,2.6vw,32px)/1 "Bowlby One",sans-serif;margin:0 0 6px}
+.tile .sub{font-size:15px;margin:0 0 16px;opacity:.8}
+.t1{grid-column:span 4;background:var(--butter)}.t2{grid-column:span 2;background:var(--rust);color:#fff;border-color:var(--deep)}
+.t3{grid-column:span 6;background:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:#ffffffcc;color:var(--deep);font-size:15px;font-weight:500;transition:background .2s,color .2s,scale .2s}
+.chips span:hover{background:var(--deep);color:var(--butter);scale:1.06}
+.t2 .chips span,.t3 .chips span{background:#ffffff26;color:#fff}
+.t2 .chips span:hover,.t3 .chips span:hover{background:var(--butter);color:var(--deep)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;background:var(--bg);border:1.5px solid var(--line);font-weight:600;font-size:14.5px;transition:translate .25s,border-color .25s}
+.tool:hover{translate:0 -5px;border-color:var(--rust)}
+.tool i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:normal 17px "Bowlby One",sans-serif;color:#fff}
+.bigicon{position:absolute;right:-20px;bottom:-24px;width:130px;opacity:.18;pointer-events:none}
+
+/* work header */
+.workhd{background:var(--rust);color:#fff;text-align:center;padding-block:clamp(80px,12vw,170px)}
+.workhd h2{font-size:clamp(54px,12vw,168px);line-height:.9}
+.workhd h2 .it{color:var(--butter);font-size:.9em;display:block}
+.workhd p{max-width:560px;margin:22px auto 0;font-size:18px}
+.orbits{position:absolute;inset:0;z-index:1;pointer-events:none}
+.orbits span{position:absolute;border-radius:50%;border:2px dashed #ffffff44;left:50%;top:50%;translate:-50% -50%;animation:rot linear infinite}
+.orbits b{position:absolute;top:-9px;left:50%;width:18px;height:18px;border-radius:50%}
+
+/* project */
+.case .proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,72px);align-items:center}
+.case.flip .proj{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.case.flip .demo{order:-1}
+.c1{background:var(--butter);color:var(--deep)}.c2{background:var(--deep);color:#fff8e7}.c3{background:var(--bg);color:var(--ink)}
+.num{font:400 clamp(70px,10vw,140px)/.8 "Bowlby One",sans-serif;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.35;display:block;margin-bottom:6px}
+.case h2{font-size:clamp(34px,4.8vw,64px)}
+.case .app{font-weight:600;letter-spacing:.28em;text-transform:lowercase;font-size:14px;color:var(--rust)}
+.c2 .app{color:var(--butter)}
+.case .tag{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);margin:8px 0 14px;line-height:1.15}
+.case p{max-width:540px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}
+.pills span{padding:6px 14px;border-radius:999px;border:1.5px solid currentColor;font-size:14px;font-weight:500}
+.demo{position:relative;background:var(--card);color:var(--ink);border:3px solid var(--deep);border-radius:30px;padding:clamp(16px,2.4vw,26px);box-shadow:12px 12px 0 var(--rust);transition:transform .2s ease-out}
+.c2 .demo{border-color:#fff8e7;box-shadow:12px 12px 0 var(--butter)}
+.demo .lab{position:absolute;top:-18px;left:24px;rotate:-3deg;background:var(--rust);color:#fff;padding:7px 16px;border-radius:999px;font-weight:600;font-size:14px;border:2px solid var(--deep)}
+.c2 .demo .lab{background:var(--butter);color:var(--deep)}
+.note{display:block;color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+
+/* spotify */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--butter),var(--navy),var(--rust));border:2px solid var(--deep)}
+input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--butter),var(--navy),var(--rust));border:2px solid var(--deep)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:4px solid var(--deep);box-shadow:0 4px 10px #0003}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--deep)}
+.queue{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.queue li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--bg);animation:pop .4s both}
+.queue li i{width:36px;height:36px;border-radius:9px;display:block}
+.queue li b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue li span{font-size:13px;color:var(--muted)}
+.queue li em{font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--butter);color:var(--deep);white-space:nowrap}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+
+/* netflix */
+.tv{background:#100d0c;border-radius:20px;padding:16px;color:#fff8e7}
+.tv .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tv .top b{font:400 20px "Bowlby One",sans-serif;color:var(--rust)}
+.tv .top span{font-size:13px;color:#d9cfbd}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.who button{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 14px 5px 5px;border-radius:999px;border:2px solid #fff8e733;background:#ffffff0d;color:#fff8e7;font:500 15px Jost,sans-serif;transition:border-color .2s,background .2s}
+.who button i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:normal 14px "Bowlby One",sans-serif;color:var(--deep)}
+.who button[aria-pressed=true]{border-color:var(--butter);background:#FFEC8922}
+.lean .row{display:flex;justify-content:space-between;font-size:13px;color:#d9cfbd}
+.tv input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ca),var(--cb));border-color:#fff8e755}
+.tv input[type=range]::-moz-range-track{background:linear-gradient(90deg,var(--ca),var(--cb));border-color:#fff8e755}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pk{border-radius:14px;overflow:hidden;background:#1d1816;animation:pop .45s both}
+.pk .post{aspect-ratio:2/2.5;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.pk .post b{font:400 clamp(14px,1.6vw,18px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 2px 8px #0008}
+.pk .post span{font-size:12px;color:#ffffffcc}
+.pk .post em{position:absolute;top:8px;left:8px;font-style:normal;font-size:11px;font-weight:700;background:var(--rust);color:#fff;padding:2px 8px;border-radius:5px}
+.pk .m{padding:8px 9px 10px;display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:18px minmax(0,1fr) 32px;gap:6px;align-items:center;font-size:11.5px}
+.bar u{display:block;height:6px;border-radius:9px;background:#ffffff1f;overflow:hidden}
+.bar u s{display:block;height:100%;border-radius:9px;transition:width .5s}
+.bar i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font:normal 9px "Bowlby One",sans-serif;color:var(--deep)}
+.bar b{text-align:right;font-weight:600}
+
+/* instagram */
+.ig{background:var(--bg);border-radius:20px;padding:14px}
+.ig .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ig .top b{font:400 18px "Bowlby One",sans-serif}
+.tog{display:inline-flex;padding:4px;border-radius:999px;background:var(--card);border:2px solid var(--deep)}
+.tog button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px Jost,sans-serif}
+.tog button[aria-pressed=true]{background:var(--deep);color:var(--butter)}
+.saved{position:relative;min-height:330px}
+.messy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shelf{border-radius:14px;padding:8px;border:2px solid var(--line);transition:border-color .3s,background .3s}
+.shelf h4{margin:0 0 6px;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between}
+.shelf .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.shelf.hot{border-color:var(--rust);background:#BA380112}
+.post{aspect-ratio:1;border-radius:10px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-size:10.5px;line-height:1.15;font-weight:600;overflow:hidden;transition:box-shadow .3s,opacity .3s}
+.post small{font-weight:500;opacity:.8;font-size:9.5px}
+.post.glow{box-shadow:0 0 0 3px var(--rust),0 6px 16px #BA380155}
+.post.dim{opacity:.35}
+.moments{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.moments button{min-height:40px;padding:0 13px;border-radius:999px;border:2px solid var(--deep);background:var(--card);color:var(--ink);font:500 13.5px Jost,sans-serif;transition:background .2s,color .2s}
+.moments button[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+.notif{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--deep);color:#fff8e7;font-size:14px;line-height:1.35;animation:slide .5s cubic-bezier(.2,.8,.2,1) both}
+.notif i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--butter),var(--rust),var(--navy))}
+.notif b{display:block;font-size:12px;letter-spacing:.12em;text-transform:lowercase;color:var(--butter)}
+@keyframes slide{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+
+/* contact */
+.contact{background:var(--rust);color:#fff;padding-bottom:40px}
+.contact h2{font-size:clamp(46px,9.5vw,138px);line-height:.92}
+.contact h2 .it{color:var(--butter)}
+.clinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.cl{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:150px;padding:20px 22px;border-radius:24px;background:#ffffff14;border:2px solid #ffffff55;color:#fff;text-decoration:none;transition:background .3s,color .3s,translate .3s}
+.cl{font:inherit;text-align:left}button.cl:hover,a.cl:hover{background:var(--butter);color:var(--deep);translate:0 -6px}
+.cl b{font:400 24px "Bowlby One",sans-serif}
+.cl span{font-size:15px;opacity:.85;overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:60px;padding-top:18px;border-top:1.5px solid #ffffff44;font-size:14px;opacity:.9}
+
+/* resume viewer */
+.resv{position:fixed;inset:0;z-index:80;background:#12172ae6;display:grid;place-items:start center;overflow-y:auto;padding:70px 14px 40px;opacity:0;pointer-events:none;transition:opacity .35s}
+html.res .resv{opacity:1;pointer-events:auto}
+.resv img{width:min(860px,100%);height:auto;border-radius:6px;box-shadow:0 30px 60px -20px #000;background:#fff;translate:0 30px;transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+html.res .resv img{translate:0 0}
+.resv .x{position:fixed;top:14px;right:14px;margin:0}
+.resv p{position:fixed;top:22px;left:20px;margin:0;color:#fff8e7;font-weight:600}
+/* sheet */
+.veil{position:fixed;inset:0;z-index:70;background:#12172ab3;opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet{position:fixed;z-index:71;top:0;right:0;bottom:0;width:min(800px,100%);background:var(--bg);overflow-y:auto;translate:100% 0;transition:translate .55s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+html.open .veil{opacity:1;pointer-events:auto}html.open .sheet{translate:0 0}
+body.lock{overflow:hidden}
+.x{position:sticky;top:12px;display:block;margin:12px 12px 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid var(--deep);background:var(--butter);color:var(--deep);font-size:18px;z-index:2}
+.sheet .hd{margin-top:-60px;padding:76px clamp(18px,5vw,48px) 30px}
+.sheet .hd h1{font:400 clamp(32px,5.4vw,56px)/.98 "Bowlby One",sans-serif;margin:10px 0;text-wrap:balance}
+.sheet .bd{padding:14px clamp(18px,5vw,48px) 70px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:6px 0 18px;border-bottom:1.5px solid var(--line)}
+.meta b{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:lowercase;color:var(--rust)}.meta span{font-size:15.5px}
+.tldr{background:var(--card);border:2.5px solid var(--deep);border-radius:20px;padding:16px 20px;box-shadow:6px 6px 0 var(--rust);margin:22px 0 8px}
+.tldr b{font:400 18px "Bowlby One",sans-serif;display:block;margin-bottom:4px}
+.sec h2{font:400 clamp(24px,3.2vw,30px)/1.05 "Bowlby One",sans-serif;margin:36px 0 10px}
+.sec ul,.sec ol{padding-left:20px}
+.hmw{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1.25;border-left:5px solid var(--rust);padding:8px 0 8px 16px;margin:18px 0;background:var(--card);border-radius:0 14px 14px 0}
+.feat{display:grid;gap:10px;margin:12px 0}
+.feat div{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card)}
+.feat b{display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.14em;text-transform:lowercase;color:var(--rust)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.fine{font-size:13.5px;color:var(--muted)}
+.src a{display:block;font-size:15px;margin:5px 0}
+.nextc{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+
+
+/* photos */
+
+.pf{margin:0;background:#fff;padding:12px 12px 48px;border-radius:6px;box-shadow:0 22px 40px -24px #1E2A4A99;rotate:var(--r);transition:rotate .45s,translate .45s;position:relative}
+.pf:hover{rotate:0deg;translate:0 -8px}
+
+.pf .im{aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(45deg,#FFEC89 0 14px,#fff4bd 14px 28px);display:grid;place-items:center;color:#1E2A4A}
+
+.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.pf .ph{display:grid;justify-items:center;gap:8px;font-size:13px;font-weight:600;opacity:.8}
+.pf .ph svg{width:40px;height:40px}
+.pf figcaption{position:absolute;left:0;right:0;bottom:11px;text-align:center;font:italic 21px "Instrument Serif",serif;color:#1E2A4A}
+.tape2{position:absolute;top:-12px;left:50%;translate:-50% 0;rotate:var(--t);width:92px;height:24px;background:#4A69B3aa}
+
+/* toolkit lifecycle */
+.life{margin-top:18px;border:2.5px solid var(--ink);border-radius:28px;padding:clamp(18px,3vw,32px);background:var(--card)}
+.life h3{font:400 clamp(24px,2.6vw,32px)/1 "Bowlby One",sans-serif;margin:0}
+.life>.sub{color:var(--muted);margin:6px 0 24px}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.stages::before{content:"";position:absolute;left:26px;right:8%;top:25px;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px);opacity:.3}
+.stage{position:relative;display:grid;gap:8px;align-content:start}
+.sn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:400 18px "Bowlby One",sans-serif;color:#fff;border:4px solid var(--card);box-shadow:0 0 0 2px var(--ink);position:relative;z-index:1;transition:scale .3s}
+.stage:hover .sn{scale:1.12}
+.stage>b{font:400 19px "Bowlby One",sans-serif}.stage>p{margin:0 0 4px;font-size:14px;color:var(--muted);line-height:1.4}
+.tlist{display:grid;gap:6px}
+.tk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;align-items:center;padding:7px 8px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);transition:translate .25s,border-color .25s}
+.tk:hover{translate:4px 0;border-color:var(--rust)}
+.tk i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:normal 13px "Bowlby One",sans-serif;color:#fff}
+.tk b{font-weight:600;font-size:14.5px;display:block;line-height:1.15}.tk span{font-size:12.5px;color:var(--muted);line-height:1.2;display:block}
+
+/* case triad + demo steps */
+.triad{display:grid;gap:10px;margin:20px 0 26px}
+.tri{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:18px;background:#ffffffa8;border:2px solid currentColor}
+.c2 .tri{background:#ffffff0f}.c3 .tri{background:var(--card)}
+.tri i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:normal 17px "Bowlby One",sans-serif;color:#fff}
+.tri b{display:block;font-size:12.5px;letter-spacing:.22em;text-transform:lowercase;opacity:.75}
+.tri span{font-size:16.5px;line-height:1.4;display:block}
+.step{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;margin:16px 0 8px}
+.step i{width:26px;height:26px;border-radius:50%;background:var(--rust);color:#fff;display:grid;place-items:center;font:normal 12px "Bowlby One",sans-serif;flex:none}
+.step.first{margin-top:6px}
+
+/* spotify demo */
+.np{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;background:var(--deep);color:#fff8e7}
+.disc{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#BA3801 0 17%,#141010 18% 30%,#262222 31% 33%,#141010 34% 60%,#262222 61% 63%,#141010 64%);animation:rot 4s linear infinite}
+.np b{display:block;font-size:17px}.np span{font-size:13.5px;opacity:.8}
+.np em{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--butter);color:var(--deep);font-weight:600;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{display:grid;gap:2px;justify-items:center;align-content:center;text-align:center;padding:8px 4px;min-height:62px;border-radius:14px;border:2px solid var(--deep);background:var(--card);color:var(--ink);font:600 14.5px Jost,sans-serif;transition:background .2s,color .2s,translate .2s}
+.seg button small{font-weight:500;font-size:11.5px;opacity:.75;line-height:1.2}
+.seg button:hover{translate:0 -2px}
+.seg button[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+.queue li em{max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+
+/* sheet components */
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 8px}
+.gl{padding:14px 16px;border-radius:18px;border:2.5px solid var(--deep);background:var(--card);box-shadow:5px 5px 0 var(--c)}
+.gl b{display:flex;align-items:center;gap:8px;font:400 15px "Bowlby One",sans-serif;margin-bottom:4px}
+.gl b i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.gl p{margin:0;font-size:15.5px;line-height:1.45}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.jump button{min-height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px Jost,sans-serif}
+.jump button:hover{background:var(--butter);color:var(--deep);border-color:var(--deep)}
+.sec{scroll-margin-top:70px}
+.sec h2{display:flex;align-items:center;gap:12px}
+.sec h2 em{font:400 14px "Bowlby One",sans-serif;font-style:normal;color:#fff;background:var(--rust);border-radius:9px;padding:3px 9px;line-height:1.3}
+.lead{font-size:17px}
+.callout{padding:14px 18px;border-radius:16px;background:var(--butter);color:var(--deep);border:2px solid var(--deep);margin-top:12px}
+.callout b{font:400 14px "Bowlby One",sans-serif;display:block;margin-bottom:2px}
+.personas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.per{padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.per .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:400 18px "Bowlby One",sans-serif;color:#fff;margin-bottom:8px}
+.per b{display:block;font-size:17px}.per small{color:var(--muted);font-size:13.5px}
+.per q{display:block;margin-top:10px;font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;line-height:1.3;color:var(--rust)}
+.per p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.flow{display:grid;gap:10px}
+.fl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.fl i{width:40px;height:40px;border-radius:50%;background:#BA38011f;color:var(--rust);display:grid;place-items:center;font:normal 16px "Bowlby One",sans-serif}
+.fl b{display:block}.fl span{font-size:15px;color:var(--muted)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ba>div{border-radius:20px;padding:16px 18px}
+.ba .b4{background:var(--card);border:2px dashed var(--muted)}
+.ba .af{background:var(--butter);color:var(--deep);border:2.5px solid var(--deep)}
+.ba h4{margin:0 0 10px;font:400 16px "Bowlby One",sans-serif}
+.ba ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ba li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.4}
+.ba .b4 li::before{content:"✕";color:var(--rust);font-weight:700}
+.ba .af li::before{content:"✓";color:#2f7a3e;font-weight:700}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:16px}
+.ft{padding:18px 16px 16px;border-radius:18px;background:var(--card);border:2px solid var(--ink);position:relative}
+.ft .n{position:absolute;top:-13px;left:14px;background:var(--deep);color:var(--butter);font:400 12.5px "Bowlby One",sans-serif;padding:3px 10px;border-radius:99px}
+.ft b{display:block;font-size:17px;margin:2px 0 4px}.ft p{margin:0;font-size:15px;color:var(--muted)}
+.rice{display:grid;gap:12px;margin-top:8px}
+.rc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center}
+.rc .nm b{display:block;font-size:15px;line-height:1.25}.rc .nm span{font-size:12.5px;color:var(--muted)}
+.rc .bw{height:30px;border-radius:9px;background:var(--line);overflow:hidden}
+.rc .bw s{display:flex;align-items:center;justify-content:flex-end;padding-right:9px;height:100%;border-radius:9px;color:#fff;font:600 13.5px Jost,sans-serif;text-decoration:none;background:var(--navy)}
+.rc.mvp .bw s{background:var(--rust)}
+.rc .call{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;background:var(--line)}
+.rc.mvp .call{background:var(--rust);color:#fff}
+.ns{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-radius:20px;background:var(--deep);color:#fff8e7}
+.ns i{font:normal 34px "Bowlby One",sans-serif;color:var(--butter)}
+.ns b{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:lowercase;color:var(--butter)}
+.ns span{font-size:18px;font-weight:600;line-height:1.35}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.mcols>div{padding:14px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.mcols h4{margin:0 0 6px;font:400 15px "Bowlby One",sans-serif}
+.mcols ul{margin:0;padding-left:18px;font-size:15px}
+.roll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.roll div{padding:14px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.roll b{display:block;font:400 14px "Bowlby One",sans-serif;color:var(--rust);margin-bottom:2px}.roll span{font-size:14.5px;line-height:1.4;display:block}
+.risks{display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center}
+.rk div{padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.4;height:100%}
+.rk .r{background:#BA380114;border:1.5px solid #BA380155}
+.rk .m{background:#4A69B314;border:1.5px solid #4A69B355}
+.rk>i{text-align:center;font-style:normal;font-weight:700;color:var(--muted)}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;font-size:12.5px;letter-spacing:.18em;text-transform:lowercase;color:var(--muted)}
+.val{padding:16px 18px;border-radius:18px;background:var(--butter);color:var(--deep);border:2.5px solid var(--deep)}
+.val p{margin:0}
+
+@media(max-width:900px){
+ .stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages::before{display:none}
+
+ .about .grid,.case .proj,.case.flip .proj{grid-template-columns:1fr}.case.flip .demo{order:0}
+ .bento{grid-template-columns:1fr 1fr}.t1,.t2,.t3{grid-column:span 2}
+ .clinks{grid-template-columns:1fr}.cl{min-height:0;flex-direction:row;align-items:center}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .hero{min-height:0;padding:110px 18px 110px}
+ .sh1{top:auto;bottom:70px;right:-20px;width:120px}.sh2{display:none}.sh3{display:none}.sh4{left:auto;right:16%;top:96px}.sh5{width:140px}
+ .links a{padding:8px 11px;font-size:13.5px}
+ .logo{width:42px;height:42px;font-size:18px}
+ .duties{grid-template-columns:1fr}
+ .tline{padding-left:34px}.job::before{left:-31px}.tline .rail{left:7px}
+ .fact{grid-template-columns:1fr;gap:2px}
+ .badge{width:110px;top:-30px}
+ .messy{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .shelves{grid-template-columns:1fr 1fr;gap:6px}.shelf{padding:6px}
+ .post{font-size:9px;padding:4px}.post small{display:none}
+ .picks{gap:6px}.pk .post{padding:7px}.bar{grid-template-columns:16px minmax(0,1fr) 28px;font-size:10.5px}
+ .cl{flex-direction:column;align-items:flex-start;gap:4px}
+ table{font-size:13.5px}
+ .pf{padding:8px 8px 38px}.pf figcaption{font-size:17px;bottom:8px}
+ .stages{grid-template-columns:1fr}
+ .seg button{min-height:58px;font-size:13px}.seg button small{font-size:10.5px}
+ .glance,.personas,.ba,.feats,.mcols,.roll{grid-template-columns:1fr}
+ .rk,.rhead{grid-template-columns:1fr}.rk>i{transform:rotate(90deg)}.rhead i{display:none}
+ .rc{grid-template-columns:minmax(0,1fr) auto}.rc .bw{grid-column:1/-1;grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.split .w>span{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="cur" id="cur"></div><div class="ring" id="ring"></div>
+
+<nav>
+ <a class="logo" href="#top" aria-label="Back to top">nv</a>
+ <div class="links" id="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+</nav>
+
+<!-- HERO -->
+<header class="band hero" id="top">
+ <div class="gingham"></div>
+ <div class="shape sh1" data-d="40"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#4A69B3"/><path d="M4 100 a96 96 0 0 1 192 0z" fill="#BA3801"/><circle cx="100" cy="100" r="30" fill="#FFEC89"/></svg></div>
+ <div class="shape sh2" data-d="-60"><svg viewBox="0 0 100 100"><path d="M50 2 l13 33 35 3 -27 23 9 35 -30 -19 -30 19 9 -35 -27 -23 35 -3z" fill="#BA3801"/></svg></div>
+ <div class="shape sh3" data-d="25"><svg viewBox="0 0 180 120"><path d="M8 60 q20 -50 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#1E2A4A" stroke-width="14" stroke-linecap="round"/></svg></div>
+ <div class="shape sh4" data-d="-35"><svg viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="10" fill="#4A69B3" transform="rotate(18 30 30)"/></svg></div>
+ <div class="shape sh5" data-d="18"><svg viewBox="0 0 300 300"><path d="M0 300 a300 300 0 0 1 300 -300 v300z" fill="#BA3801"/><path d="M60 300 a240 240 0 0 1 240 -240" fill="none" stroke="#FFEC89" stroke-width="10" stroke-dasharray="2 22" stroke-linecap="round"/></svg></div>
+ <div class="wrap">
+  <div class="hi"><span class="dot"></span>Hi, I'm</div>
+  <h1 class="fat name" id="name" aria-label="Nidhi Vinod"><span class="ln">nidhi</span><span class="ln">vinod<span class="ch r">.</span></span></h1>
+  <div class="role"><b>Aspiring Product Manager</b><span class="typer" id="typer" aria-live="polite"></span></div>
+  <div class="cta"><a class="btn fill" href="#work" data-hover="view">See my case studies ↓</a><a class="btn" href="#contact">Get in touch</a><button type="button" class="btn" onclick="document.getElementById('openRes').click()">My resume</button></div>
+ </div>
+ <div class="scrollcue">scroll<i></i></div>
+</header>
+
+<div class="marq"><div class="track" id="mq1"></div></div>
+
+<!-- ABOUT -->
+<section class="band about" id="about">
+ <div class="wrap grid">
+  <div>
+   <span class="kick" style="color:var(--rust)">about me</span>
+   <h2 class="fat big split">I work where <span class="it">customers,</span> product and tech meet.</h2>
+   <div class="facts rv">
+    <div class="fact"><b>currently</b><span>Customer Success Intern at Melento</span></div>
+    <div class="fact"><b>studying</b><span>B.E. Information Science &amp; Engineering, Atria Institute of Technology</span></div>
+    <div class="fact"><b>focus</b><span>Product management: discovery, prioritisation and metrics</span></div>
+   </div>
+  </div>
+  <div class="rv" style="position:relative">
+   <figure class="pf me" style="--r:3deg"><span class="tape2" style="--t:-5deg"></span><div class="im" id="mePhoto"></div><figcaption>that's me!</figcaption></figure>
+   <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bc" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs><circle cx="100" cy="100" r="96" fill="#FFEC89"/><text fill="#1E2A4A"><textPath href="#bc">customer first · product minded · </textPath></text><circle cx="100" cy="100" r="34" fill="#BA3801"/><text x="100" y="110" text-anchor="middle" font-family="Bowlby One" font-size="28" fill="#FFEC89">nv</text></svg>
+   <p style="font-size:clamp(19px,1.8vw,22px);line-height:1.5;margin-top:34px"><b>I'm Nidhi Vinod, a final-year Information Science &amp; Engineering student and a Customer Success Intern at Melento, an AI-native collaborative intelligence platform.</b></p>
+   <p>Working directly with clients has shown me that products succeed when they solve problems people actually face. Each day I onboard customers, resolve their queries and drive adoption. I also translate their pain points into clear requirements and feasibility questions for our product and engineering teams.</p>
+   <p>I'm building towards a career in product management, bringing a technical foundation, a customer-first mindset and a structured approach to research, prioritisation and metrics. My case studies below show how I think: start from a real frustration, define the user, scope the smallest useful solution and decide how to measure it.</p>
+  </div>
+ </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="band exp" id="experience">
+ <div class="wrap">
+  <span class="kick">experience</span>
+  <h2 class="fat split">Where I've been learning</h2>
+  <div class="tline" id="tline">
+   <div class="rail"><i id="railfill"></i></div>
+   <article class="job rv">
+    <div class="jcard">
+     <div class="jtop"><div><h3>Customer Success Intern</h3><div class="co">Melento</div></div><span class="now"><i></i>Present</span></div>
+     <p class="jsub">The bridge between Melento's clients and its product and tech teams, from a customer's first login to everyday adoption.</p>
+     <ul class="duties" id="duties"></ul>
+     <div class="learn"><span>Customer empathy</span><span>Requirement analysis</span><span>Cross-functional work</span><span>Adoption metrics</span><span>Clear communication</span></div>
+    </div>
+   </article>
+   <article class="job rv">
+    <div class="edu"><div><h3>B.E., Information Science &amp; Engineering</h3><p>Atria Institute of Technology</p></div><span class="yrs">2023 – 2027</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<div class="marq alt"><div class="track" id="mq2"></div></div>
+
+<!-- SKILLS -->
+<section class="band" id="skills">
+ <div class="wrap">
+  <span class="kick" style="color:var(--rust)">skills &amp; expertise</span>
+  <h2 class="fat split">What I bring to the table</h2>
+  <div class="bento">
+   <div class="tile t1 rv"><h3>Product</h3><p class="sub">From a fuzzy problem to a shippable, measurable plan.</p><div class="chips" id="sk1"></div>
+    <svg class="bigicon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#1E2A4A" stroke-width="8"/><circle cx="50" cy="50" r="26" fill="none" stroke="#1E2A4A" stroke-width="8"/><circle cx="50" cy="50" r="8" fill="#1E2A4A"/></svg></div>
+   <div class="tile t2 rv"><h3>Customer</h3><p class="sub">Practised every day at Melento.</p><div class="chips" id="sk2"></div></div>
+   <div class="tile t3 rv"><h3>People</h3><p class="sub">How I work with teams and stakeholders.</p><div class="chips" id="sk3"></div></div>
+  </div>
+  <div class="life rv"><h3>My PM toolkit</h3><p class="sub">The tools product managers use at each stage of building a product. Hover over a stage to explore.</p><div class="stages" id="stages"></div></div>
+ </div>
+</section>
+
+<!-- WORK HEADER -->
+<section class="band workhd" id="work">
+ <div class="orbits" aria-hidden="true">
+  <span style="width:min(70vw,760px);aspect-ratio:1;animation-duration:40s"><b style="background:#FFEC89"></b></span>
+  <span style="width:min(50vw,540px);aspect-ratio:1;animation-duration:28s;animation-direction:reverse"><b style="background:#4A69B3"></b></span>
+  <span style="width:min(30vw,320px);aspect-ratio:1;animation-duration:18s"><b style="background:#fff"></b></span>
+ </div>
+ <div class="wrap">
+  <span class="kick" style="color:var(--butter)">selected work</span>
+  <h2 class="fat">Case<span class="it">studies</span></h2>
+  <p>Three apps you use every day, three problems that bug millions of people, and three working prototypes of my fixes. Go on, play with them.</p>
+ </div>
+</section>
+
+<!-- CASE 1 -->
+<section class="band case c1" id="spotify">
+ <div class="wrap proj">
+  <div class="rv">
+   <span class="num">01</span><span class="app">spotify</span>
+   <h2 class="fat">Discovery Dial</h2>
+   <p class="tag">You choose how far your next song travels.</p>
+   <div class="triad">
+    <div class="tri"><i style="background:var(--rust)">?</i><div><b>the problem</b><span>Recommendations loop the same songs, and there's no way to tell Spotify "take me further".</span></div></div>
+    <div class="tri"><i style="background:var(--navy)">!</i><div><b>my idea</b><span>A four-step Discovery Dial, from Close to Wild card, with a reason shown on every pick.</span></div></div>
+    <div class="tri"><i style="background:var(--deep)">★</i><div><b>how i'd measure it</b><span>New-to-you songs saved per listener each week.</span></div></div>
+   </div>
+   <button class="btn fill" data-id="spotify" data-hover="read">Read the full case study →</button>
+  </div>
+  <div class="demo rv tilt">
+   <span class="lab">Try it: pick a distance</span>
+   <div class="step first"><i>1</i>You're listening to</div>
+   <div class="np"><span class="disc"></span><div><b>Monsoon Static</b><span>The Lilac Tapes</span></div><em>lo-fi indie</em></div>
+   <div class="step"><i>2</i>How far should your next songs go?</div>
+   <div class="seg" id="seg" role="group" aria-label="Discovery distance"></div>
+   <div class="step"><i>3</i>Up next, and why each song was picked</div>
+   <ul class="queue" id="queue" aria-live="polite"></ul>
+   <small class="note">Prototype with made-up sample songs.</small>
+  </div>
+ </div>
+</section>
+
+<!-- CASE 2 -->
+<section class="band case c2 flip" id="netflix">
+ <div class="wrap proj">
+  <div class="rv">
+   <span class="num">02</span><span class="app">netflix</span>
+   <h2 class="fat">Couch Mode</h2>
+   <p class="tag">Recommendations for two people on one sofa.</p>
+   <div class="triad">
+    <div class="tri"><i style="background:var(--rust)">?</i><div><b>the problem</b><span>Two people, one TV: someone's profile gets borrowed, and choosing what to watch takes forever.</span></div></div>
+    <div class="tri"><i style="background:var(--navy)">!</i><div><b>my idea</b><span>Couch Mode: pick both viewers and get one blended row, with a match score for each person.</span></div></div>
+    <div class="tri"><i style="background:var(--butter);color:var(--deep)">★</i><div><b>how i'd measure it</b><span>Time from opening Netflix to pressing play.</span></div></div>
+   </div>
+   <button class="btn rust" data-id="netflix" data-hover="read">Read the full case study →</button>
+  </div>
+  <div class="demo rv tilt">
+   <span class="lab">Try it: build a couch</span>
+   <div class="tv">
+    <div class="top"><b>Couch Mode</b><span id="couchLine"></span></div>
+    <div class="step"><i>1</i>Who's on the couch? Pick two people</div>
+    <div class="who" id="who"></div>
+    <div class="step"><i>2</i>Whose turn is it tonight? Slide to lean</div>
+    <div class="lean"><div class="row"><span id="leanA"></span><span>even</span><span id="leanB"></span></div>
+     <input type="range" id="lean" min="0" max="100" value="50" aria-label="Lean towards one viewer"></div>
+    <div class="step"><i>3</i>Picks you'll both enjoy</div>
+    <div class="picks" id="picks" aria-live="polite"></div>
+   </div>
+   <small class="note" style="color:#c9c3b6">Prototype with made-up sample titles and profiles.</small>
+  </div>
+ </div>
+</section>
+
+<!-- CASE 3 -->
+<section class="band case c3" id="instagram">
+ <div class="wrap proj">
+  <div class="rv">
+   <span class="num">03</span><span class="app">instagram</span>
+   <h2 class="fat">Saved, then Done</h2>
+   <p class="tag">Turning the saved-posts graveyard into plans you actually use.</p>
+   <div class="triad">
+    <div class="tri"><i style="background:var(--rust)">?</i><div><b>the problem</b><span>We save recipes, cafés and trip ideas, but saves pile up in one grid and are almost never used.</span></div></div>
+    <div class="tri"><i style="background:var(--navy)">!</i><div><b>my idea</b><span>Saves sort themselves into plans and come back at the right moment: Saturday morning, near that café, or before a trip.</span></div></div>
+    <div class="tri"><i style="background:var(--deep)">★</i><div><b>how i'd measure it</b><span>Saves acted on per user per month.</span></div></div>
+   </div>
+   <button class="btn fill" data-id="instagram" data-hover="read">Read the full case study →</button>
+  </div>
+  <div class="demo rv tilt">
+   <span class="lab">Try it: two taps</span>
+   <div class="ig">
+    <div class="step first"><i>1</i>This is your messy saved tab. Tap "Smart sort"</div>
+    <div class="top"><b>Saved</b><div class="tog" role="group" aria-label="View"><button type="button" id="vMess" aria-pressed="true">All saves</button><button type="button" id="vSort" aria-pressed="false">Smart sort</button></div></div>
+    <div class="saved" id="saved"></div>
+    <div class="step"><i>2</i>Pick a moment to see a save come back</div>
+    <div class="moments" id="moments"></div>
+    <div id="notif" aria-live="polite"></div>
+   </div>
+   <small class="note">Prototype with made-up sample posts.</small>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <span class="kick" style="color:var(--butter)">contact</span>
+  <h2 class="fat split">Let's build something people <span class="it">love.</span></h2>
+  <p style="max-width:560px;margin-top:18px;font-size:18px">I'm open to Product Manager, APM and Program Manager internships and entry-level roles. I'd love to hear what your team is building.</p>
+  <div class="clinks" id="clinks"></div>
+  <div class="foot"><span>© 2026 Nidhi Vinod</span><span>Case studies are independent exercises, not affiliated with Spotify, Netflix or Instagram.</span></div>
+ </div>
+</section>
+
+<div class="resv" id="resv" role="dialog" aria-modal="true" aria-label="Resume"><p>Nidhi Vinod · Resume</p><button class="x" id="closeRes" aria-label="Close resume">✕</button><img src="resume.jpg" alt="Resume of Nidhi Vinod: Customer Success Manager Intern at Melento.ai, product case studies, projects, education and skills" loading="lazy"></div>
+<div class="veil" id="veil"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Case study"><button class="x" id="close" aria-label="Close case study">✕</button><div id="sheetBody"></div></aside>
+
+<script>
+{
+const ME={email:"nidhivinu05@gmail.com",linkedin:"https://www.linkedin.com/in/nidhi-vinod-3b3a0a37a/",resume:""};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+/* marquees */
+const mq=(id,words)=>{const s=words.map(w=>`<span>${w}<i>✦</i></span>`).join("");$(id).innerHTML=s+s};
+mq("#mq1",["customer first","product minded","user research","prioritisation","metrics that matter","shipping small"]);
+mq("#mq2",["onboarding","requirements","feasibility","adoption","feedback loops","storytelling"]);
+
+/* name letters */
+const nm=$("#name");
+nm.querySelectorAll(".ln").forEach(ln=>{const nodes=[...ln.childNodes];ln.innerHTML="";nodes.forEach(n=>{if(n.nodeType===3){[...n.textContent].forEach(c=>{const s=document.createElement("span");s.className="ch";s.textContent=c;ln.appendChild(s)})}else ln.appendChild(n)})});
+const chars=$$("#name .ch");
+
+/* typer */
+const LINES=["turning customer pain into product decisions","asking why before what","scoping the smallest useful thing","measuring what actually matters"];
+let li=0,ci=0,del=false;const ty=$("#typer");
+function type(){const t=LINES[li];if(reduce){ty.textContent=t;return}
+ ty.textContent=t.slice(0,ci);
+ if(!del&&ci<t.length){ci++;setTimeout(type,45)}else if(!del){del=true;setTimeout(type,1800)}
+ else if(ci>0){ci--;setTimeout(type,22)}else{del=false;li=(li+1)%LINES.length;setTimeout(type,300)}}
+type();
+
+/* experience duties */
+const ICON=(p)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#FFEC89"/>${p}</svg>`;
+const DUTIES=[
+[ICON('<circle cx="22" cy="17" r="6" fill="#BA3801"/><path d="M11 34 q11 -14 22 0" fill="#4A69B3"/>'),"Client onboarding","Set up new clients and walked them through the platform so they got value from day one."],
+[ICON('<path d="M12 14 h20 v12 h-12 l-6 5 v-5 h-2z" fill="#4A69B3"/><circle cx="31" cy="29" r="6" fill="#BA3801"/>'),"Support tickets & queries","Resolved customer queries end to end, coordinating with the tech team on issues."],
+[ICON('<path d="M11 30 l7 -8 6 5 9 -12" fill="none" stroke="#BA3801" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="15" r="3.5" fill="#4A69B3"/>'),"Driving adoption","Worked to get every client using the product as fully as possible, and spotted where usage dropped off."],
+[ICON('<rect x="11" y="11" width="22" height="22" rx="4" fill="none" stroke="#4A69B3" stroke-width="3.5"/><path d="M16 22 l4 4 8 -9" fill="none" stroke="#BA3801" stroke-width="3.5" stroke-linecap="round"/>'),"Requirements & feasibility","Analysed client requirements and checked their feasibility with the product and tech teams."],
+[ICON('<circle cx="15" cy="22" r="5" fill="#BA3801"/><circle cx="29" cy="22" r="5" fill="#4A69B3"/><path d="M19 22 h6" stroke="#1E2A4A" stroke-width="3"/>'),"Voice of the customer","Collected pain points, feedback and feature requests and took them to the product and tech teams to address."],
+[ICON('<rect x="12" y="10" width="20" height="24" rx="3" fill="#4A69B3"/><path d="M16 17 h12 M16 22 h12 M16 27 h7" stroke="#FFEC89" stroke-width="2.5"/>'),"Docs, demos & reporting","Created help guides, ran product demos and prepared account and usage reports."]];
+$("#duties").innerHTML=DUTIES.map(d=>`<li>${d[0]}<div><b>${d[1]}</b><span>${d[2]}</span></div></li>`).join("");
+
+/* skills */
+const fill=(id,a)=>$(id).innerHTML=a.map(s=>`<span>${s}</span>`).join("");
+fill("#sk1",["User research","Problem framing","PRDs & user stories","Prioritisation (RICE, MoSCoW)","Metrics & A/B testing","Wireframing","Competitive analysis","SQL basics","Programming fundamentals"]);
+fill("#sk2",["Client onboarding","Requirement analysis","Feasibility checks","Product adoption","Feedback loops","Product demos"]);
+fill("#sk3",["Storytelling","Stakeholder communication","Structured thinking","Empathy for users","Teamwork","Curiosity","Saying no to scope"]);
+const STAGES=[
+["Discover","Understand users and their problems","#BA3801",[["Hotjar","H","See how users behave"],["Google Forms","G","Quick user surveys"],["Dovetail","D","Organise interview notes"]]],
+["Define","Turn insights into clear requirements","#4A69B3",[["Notion","N","PRDs and docs"],["Confluence","C","Specs and team wikis"],["Productboard","P","Prioritise feedback"]]],
+["Design","Sketch and test solutions","#c9961a",[["Figma","F","Wireframes and prototypes"],["Miro","M","User journeys and brainstorms"]]],
+["Deliver","Plan sprints and ship with the team","#1E2A4A",[["Jira","J","Sprints and tickets"],["Linear","L","Issue tracking"],["Slack","S","Team communication"]]],
+["Measure","Learn what's working","#2f7a5a",[["Mixpanel","M","Product analytics"],["Google Analytics","GA","Traffic and funnels"],["SQL","SQ","Query the data"],["Excel / Sheets","X","Models and reports"]]]];
+$("#stages").innerHTML=STAGES.map((st,i)=>`<div class="stage"><span class="sn" style="background:${st[2]}">${i+1}</span><b>${st[0]}</b><p>${st[1]}</p><div class="tlist">${st[3].map(t=>`<div class="tk"><i style="background:${st[2]}">${t[1]}</i><div><b>${t[0]}</b><span>${t[2]}</span></div></div>`).join("")}</div></div>`).join("");
+
+/* portrait: put an image path or data URI here */
+const ME_PHOTO="me.jpg";
+$("#mePhoto").innerHTML=ME_PHOTO?`<img src="${ME_PHOTO}" alt="Nidhi Vinod">`:`<div class="ph"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="11" width="34" height="23" rx="5" fill="none" stroke="#1E2A4A" stroke-width="3"/><circle cx="20" cy="22.5" r="7" fill="none" stroke="#BA3801" stroke-width="3"/><rect x="13" y="6" width="14" height="6" rx="2" fill="#1E2A4A"/></svg>Photo coming soon</div>`;
+
+/* contact */
+const CL=[["Email",ME.email,ME.email&&"mailto:"+ME.email],["LinkedIn","linkedin.com/in/nidhi-vinod",ME.linkedin],["Resume",ME.resume&&"View resume ↗",ME.resume]];
+CL[2]=["Resume","View my resume","#"];
+$("#clinks").innerHTML=CL.map(([k,v,h])=>k==="Resume"?`<button type="button" class="cl" id="openRes"><b>${k}</b><span>${esc(v)} →</span></button>`:h?`<a class="cl" href="${esc(h)}" target="_blank" rel="noopener" data-hover="open"><b>${k}</b><span>${esc(v)}</span></a>`:`<div class="cl"><b>${k}</b><span>Link coming soon</span></div>`).join("");
+
+{const rv=$("#resv"),op=$("#openRes");const shut=()=>{document.documentElement.classList.remove("res");document.body.classList.remove("lock");op.focus()};
+ op.onclick=()=>{document.documentElement.classList.add("res");document.body.classList.add("lock");rv.scrollTop=0;$("#closeRes").focus()};
+ $("#closeRes").onclick=shut;rv.addEventListener("click",e=>{if(e.target===rv)shut()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.documentElement.classList.contains("res"))shut()})}
+/* split headings into words */
+$$(".split").forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement("span");o.className="w";const i=document.createElement("span");i.textContent=w;o.appendChild(i);f.appendChild(o)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h);
+ h.querySelectorAll(".w>span").forEach((s,i)=>s.style.transitionDelay=i*55+"ms")});
+
+/* ---------- Spotify ---------- */
+const SONGS=[["Paper Boats","The Lilac Tapes","Same artist",6],["Sunday Static","The Lilac Tapes","Same artist",11],["Slow Bloom","Kiro","Same lo-fi sound",16],["Window Seat","Meher","Same lo-fi sound",21],
+["Neon Chai","Aarav & Sun","Dream pop, just as mellow",31],["Soft Focus","Halcyon Kid","Bedroom pop, a close cousin",38],["Late Bus Home","Nila","Indie folk, same mood",45],
+["Tokyo Rain Hours","Mimi Sato","City pop, same chill energy",56],["Second Floor","Jazz Cartel","Jazz-hop, similar tempo",63],["Kaagaz","Rooh Collective","Hindi indie, same late-night feel",70],
+["Veena Circuit","Sruti Labs","Carnatic fusion: a big leap",79],["Lagos Sunday","Ade Moon","Afrobeats: new territory",86],["Copacabana 6AM","Trio Mar","Bossa nova: new territory",92],["Glass Engine","Nordlys","Ambient electronic: pure discovery",97]];
+const STOPS=[["Close","same vibe",0,"#E0B93A"],["Neighbours","similar genres",25,"#4A69B3"],["Wander","new scenes",50,"#2f4a8a"],["Wild card","surprise me",75,"#BA3801"]];
+let stop=1;
+function drawSpot(){const [nm,,lo,c]=STOPS[stop];
+ $("#seg").innerHTML=STOPS.map((t,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===stop}">${t[0]}<small>${t[1]}</small></button>`).join("");
+ $("#queue").innerHTML=SONGS.filter(sg=>sg[3]>=lo&&sg[3]<lo+25).map((sg,k)=>`<li style="animation-delay:${k*60}ms;grid-template-columns:36px minmax(0,1fr)"><i style="background:${c}"></i><div><b>${sg[0]} · <span style="font-weight:500">${sg[1]}</span></b><span style="color:var(--rust);font-weight:500">Why: ${sg[2]}</span></div></li>`).join("")}
+$("#seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stop=+b.dataset.s;drawSpot()});
+drawSpot();
+
+/* ---------- Netflix ---------- */
+const PEOPLE=[["you","You","#FFEC89"],["ana","Ananya","#f29a76"],["amma","Amma","#9db4ec"],["appa","Appa","#c9e1a4"]];
+const TITLES=[["The Last Monsoon","Family drama",{you:84,ana:62,amma:93,appa:76},"#3e5c8a"],["Byte Club","Tech thriller",{you:94,ana:68,amma:28,appa:66},"#1E2A4A"],["Kitchen Wars India","Cooking reality",{you:64,ana:91,amma:86,appa:70},"#BA3801"],["Detective Ganesh","Mystery comedy",{you:79,ana:82,amma:81,appa:89},"#7a4b2a"],["Orbit","Sci-fi",{you:91,ana:44,amma:22,appa:74},"#2a2a52"],["Love in Lisbon","Rom-com",{you:72,ana:96,amma:58,appa:34},"#b5467a"],["Cricket Days","Sports doc",{you:48,ana:41,amma:55,appa:97},"#3f6b3a"],["Small Town Stories","Anthology",{you:81,ana:76,amma:89,appa:83},"#8a6a2a"]];
+let sel=["you","ana"];const P=id=>PEOPLE.find(p=>p[0]===id);
+function drawCouch(){$("#who").innerHTML=PEOPLE.map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${sel.includes(p[0])}"><i style="background:${p[2]}">${p[1][0]}</i>${p[1]}</button>`).join("");
+ const [a,b]=sel.map(P),w=+$("#lean").value/100;$("#leanA").textContent=a[1];$("#leanB").textContent=b[1];
+ const tv=$(".tv");tv.style.setProperty("--ca",a[2]);tv.style.setProperty("--cb",b[2]);$("#couchLine").textContent=`Picks for ${a[1]} + ${b[1]}`;
+ const ranked=TITLES.map(t=>{const sa=t[2][a[0]],sb=t[2][b[0]];return{t,sa,sb,score:(1-w)*sa+w*sb-.35*Math.abs(sa-sb)}}).sort((x,y)=>y.score-x.score).slice(0,3);
+ $("#picks").innerHTML=ranked.map((r,k)=>`<div class="pk" style="animation-delay:${k*80}ms"><div class="post" style="background:linear-gradient(170deg,${r.t[3]},#100d0c)">${k===0?"<em>TOP PICK</em>":""}<b>${r.t[0]}</b><span>${r.t[1]}</span></div><div class="m">${[[a,r.sa],[b,r.sb]].map(([p,s])=>`<div class="bar"><i style="background:${p[2]}">${p[1][0]}</i><u><s style="width:${s}%;background:${p[2]}"></s></u><b>${s}%</b></div>`).join("")}</div></div>`).join("")}
+$("#who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.p;if(sel.includes(id))return;sel=[sel[1],id];drawCouch()});
+$("#lean").addEventListener("input",drawCouch);drawCouch();
+
+/* ---------- Instagram ---------- */
+const CATS={food:["Recipes to cook","#BA3801"],place:["Cafés to try","#4A69B3"],trip:["Goa trip","#2a8b9a"],fit:["Workouts","#c9961a"]};
+const POSTS=[["Butter garlic pasta","food","saved 5 mo ago"],["Matcha bar, Indiranagar","place","saved 2 mo ago"],["Palolem beach shacks","trip","saved 7 mo ago"],["15-min core burn","fit","saved 3 mo ago"],
+["Brunch spot, Koramangala","place","saved 6 mo ago"],["One-pot biryani","food","saved 1 mo ago"],["Fontainhas walk","trip","saved 4 mo ago"],["Yoga for desk backs","fit","saved 8 mo ago"],
+["Rooftop café, HSR","place","saved 3 wk ago"],["Mango cheesecake","food","saved 9 mo ago"],["Scooter rentals tips","trip","saved 2 mo ago"],["Pilates at home","fit","saved 5 mo ago"]];
+const MOMENTS=[["Saturday, 10 am","place","You saved 3 brunch and café spots. Make it a café Saturday?"],["Near Indiranagar","place","Matcha bar is 600 m away. You saved it 2 months ago."],["Goa trip in 7 days","trip","Your Goa saves, in one plan: beaches, a walk and travel tips."],["Sunday, 6 pm","food","Meal-prep time? 3 recipes waiting in your saves."],["Back from the gym","fit","Cool down with the 15-min core burn you saved."]];
+let sorted=false,moment=null;const box=$("#saved");
+const els=POSTS.map((p,i)=>{const d=document.createElement("div");d.className="post";d.dataset.c=p[1];d.style.background=`linear-gradient(150deg,${CATS[p[1]][1]},${CATS[p[1]][1]}bb)`;d.innerHTML=`<small>${p[2]}</small><span>${p[0]}</span>`;return d});
+const messOrder=[0,3,6,9,1,4,7,10,2,5,8,11];
+function layout(){
+ const first=new Map(els.map(e=>[e,e.getBoundingClientRect()]));
+ box.innerHTML="";
+ if(!sorted){const g=document.createElement("div");g.className="messy";messOrder.forEach(i=>g.appendChild(els[i]));box.appendChild(g)}
+ else{const g=document.createElement("div");g.className="shelves";Object.entries(CATS).forEach(([k,v])=>{const s=document.createElement("div");s.className="shelf"+(moment&&MOMENTS[moment][1]===k?" hot":"");s.innerHTML=`<h4><span>${v[0]}</span><span style="color:${v[1]}">${POSTS.filter(p=>p[1]===k).length}</span></h4>`;const r=document.createElement("div");r.className="row";els.filter(e=>e.dataset.c===k).forEach(e=>r.appendChild(e));s.appendChild(r);g.appendChild(s)});box.appendChild(g)}
+ els.forEach(e=>{e.classList.toggle("glow",moment!==null&&MOMENTS[moment][1]===e.dataset.c);e.classList.toggle("dim",moment!==null&&MOMENTS[moment][1]!==e.dataset.c)});
+ if(reduce)return;
+ els.forEach((e,k)=>{const a=first.get(e),b=e.getBoundingClientRect();if(!a.width)return;const dx=a.left-b.left,dy=a.top-b.top,s=a.width/b.width;
+  e.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`},{transform:"none"}],{duration:650,delay:k*25,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})}
+const setSort=v=>{sorted=v;$("#vMess").setAttribute("aria-pressed",!v);$("#vSort").setAttribute("aria-pressed",v);layout()};
+$("#vMess").onclick=()=>{moment=null;drawMoments();setSort(false)};$("#vSort").onclick=()=>setSort(true);
+function drawMoments(){$("#moments").innerHTML=MOMENTS.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${moment===i}">${m[0]}</button>`).join("");
+ $("#notif").innerHTML=moment===null?"":`<div class="notif"><i></i><div><b>instagram · from your saves</b>${MOMENTS[moment][2]}</div></div>`}
+$("#moments").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;moment=+b.dataset.m;drawMoments();if(!sorted)setSort(true);else layout()});
+drawMoments();layout();
+
+/* ---------- case studies ---------- */
+const CASES={
+spotify:{bg:"var(--butter)",fg:"#1E2A4A",tag:"Case study 01 · Spotify",title:"Discovery Dial",line:"Recommendations that loop the same songs, and a dial that lets you choose how far your next song travels.",
+meta:[["type","Independent teardown"],["area","Personalisation · discovery"],["surface","Autoplay, Radio, Daily Mix"],["status","Concept + prototype"]],
+g:["Recommendations keep looping songs listeners already know, and there's no way to ask for something further away.","Listeners who use Autoplay, Radio and Daily Mixes, from commuters who want comfort to music lovers who want discovery.","A four-step Discovery Dial (Close, Neighbours, Wander, Wild card) with a short reason on every recommendation.","New-to-you songs saved per listener per week."],
+ctx:"The Spotify Community is full of the same complaint: mixes and Autoplay cycling the same songs. A long-running idea thread asks for a \"Discovery level\" setting, from mostly-new songs to mostly-familiar ones. Spotify has acknowledged repetition. In November 2025 it launched a shuffle option that repeats fewer suggested songs. Some users work around the problem by excluding playlists from their taste profile.",
+read:"This isn't only an accuracy problem; it's a control problem. The right distance changes with the moment: familiar on the morning commute, adventurous on a Sunday. Today listeners can't tell Spotify which mode they're in.",
+users:[["R","Riya, 22","The commuter","I just want my usual songs on the metro, not random stuff.","Wants reliable, familiar music. Gets annoyed when Autoplay suddenly goes too far.","#BA3801"],["K","Kabir, 26","The digger","Every mix is the same 30 songs. Where's the new music?","Loves finding new artists. Feels discovery has stalled and is close to cancelling.","#4A69B3"]],
+hmw:"How might we let listeners choose how familiar or adventurous their recommendations are, in the moment, without making Spotify feel like work?",
+breaks:[["No way to say \"further\"","Skipping is the only signal, and it's ambiguous: was the song too familiar or too strange?"],["Feedback loops","Playing what's recommended teaches the system to recommend more of it."],["Same songs everywhere","Different mixes overlap heavily, so discovery feels like a re-run."]],
+before:["Autoplay stays close to what you already play","Skipping is your only way to give feedback","The same songs show up across every mix"],
+after:["You choose the distance, from Close to Wild card","Every pick tells you why it's there","Comfort when you want it, discovery when you don't"],
+feats:[["The Discovery Dial","Four stops on Now Playing, Radio and Daily Mix: Close (same artist and vibe), Neighbours (similar genres), Wander (new scenes, similar energy) and Wild card (pure discovery)."],["\"Why this song?\" tag","A one-line reason on each pick, like \"Same producer\" or \"Fans of Kiro love this\", so far-away picks feel intentional."],["Keep the vibe","An optional lock that keeps tempo and energy steady while the genre wanders."],["Remembers the moment","Learns your usual setting by context, like Close on weekday mornings and Wander on weekends."]],
+def:"The dial starts where today's algorithm already sits, so nothing changes for people who never touch it.",
+rice:[["Dial on Autoplay & Radio",9,3,70,4,"MVP"],["\"Why this song?\" tag",8,1,80,2,"MVP"],["Remembers the moment",5,1,60,2,"Later"],["Keep the vibe lock",6,2,50,5,"Later"]],
+ns:"New-to-you songs saved per listener per week",sup:["% of listeners who use the dial","Skip rate at each stop","Autoplay listening minutes"],guard:["Overall skip rate","Session length","Listeners who switch back to Close and stay there"],
+exp:"A 4-week A/B test on Autoplay in two markets. Hypothesis: listeners with the dial save more new-to-you songs, without shorter sessions.",
+roll:[["Test","5% of listeners in two markets"],["Expand","25% if the guardrails hold"],["Launch","Everyone, plus Radio and Daily Mix"]],
+risks:[["Another setting nobody uses","Put it on Now Playing, not in settings, and start at today's default"],["Wild card picks feel bad","Pull far picks only from songs that similar listeners finish"],["Less listening to familiar favourites","Track total listening time as a guardrail"]],
+val:"Interview 10 heavy listeners about the last time Spotify felt repetitive and what they did next. Then test a clickable prototype, like the one on this page, to check that people understand the four stops without explanation.",
+src:[["Spotify Community: \"Discovery level in personalized playlists\" idea thread","https://community.spotify.com/t5/Live-Ideas/Discovery-level-in-personalized-playlists/idc-p/7075053/highlight/true"],["Spotify Community: \"Spotify stuck in a loop\"","https://community.spotify.com/t5/Live-Ideas/Spotify-Stuck-in-a-Loop/idi-p/7332393"],["TechCrunch: Spotify adds a new, less repetitive shuffle (Nov 2025)","https://techcrunch.com/2025/11/13/spotify-adds-a-new-less-repetitive-shuffle-plus-audiobook-recaps/"]]},
+
+netflix:{bg:"var(--deep)",fg:"#FFF8E7",tag:"Case study 02 · Netflix",title:"Couch Mode",line:"Netflix personalises for one person, but people often watch together. Recommendations for two people on one sofa.",
+meta:[["type","Independent teardown"],["area","Personalisation · group decisions"],["surface","Profile picker, TV home screen"],["status","Concept + prototype"]],
+g:["When two people watch together, someone's profile gets borrowed and choosing what to watch takes ages.","Couples, flatmates and families who share one TV but have separate profiles.","Couch Mode: pick everyone watching and get one blended row, with a match score for each person.","Median time from opening Netflix to pressing play in group sessions."],
+ctx:"Netflix profiles exist so each person gets recommendations based on their own viewing. When people watch together, there's no good answer to \"whose profile?\". Netflix executives have publicly floated two-person shared profiles, and Netflix has tested a Family Profile, but there's still no simple way to blend two people's tastes. Its newest test, AI Discover, recommends by mood, but still for one viewer.",
+read:"Netflix has solved recommendations for one person. The unsolved moment is the sofa: two tastes, one remote, and nobody wants to give up their profile.",
+users:[["N","Nidhi & Ananya","Flatmates, one TV","We scroll for ages and end up on whoever's profile is open.","One loves thrillers, the other rom-coms. They watch together most nights.","#BA3801"],["S","The Sharma family","Parents and kids","My recommendations are full of cartoons now.","They watch together at dinner, so shared viewing fills up personal profiles.","#4A69B3"]],
+hmw:"How might we help two people agree on something to watch in under two minutes, without messing up either person's recommendations?",
+breaks:[["Whose profile?","Someone's history gets polluted, so their solo recommendations get worse."],["Negotiation by scrolling","Each person vetoes the other's picks, so time-to-play keeps growing."],["Fairness","The same person's taste wins every night, and the other stops enjoying it."]],
+before:["Borrow one person's profile","Scroll and veto until someone gives in","Shared watching messes up personal recommendations"],
+after:["Pick everyone on the couch in one tap","One blended row with a match score for each person","Shared watching stays out of personal profiles"],
+feats:[["Multi-select \"Who's watching?\"","Tap two or more profiles to start Couch Mode."],["Blended picks row","Titles ranked for both people together, with a match bar for each person. Titles one person would hate get pushed down."],["\"Whose turn?\" slider","Lean tonight's picks towards one person. Couch Mode balances it out over the week."],["Protected profiles","What you watch together trains the couch, not your personal profile. Maturity settings follow the youngest viewer."]],
+def:"Regular pairs are remembered, so \"Nidhi + Ananya again?\" is a single tap.",
+rice:[["Keep couch history out of profiles",8,2,80,2,"MVP"],["Multi-select + blended row",8,3,60,5,"MVP"],["\"Whose turn?\" slider",6,1,60,2,"Later"],["Veto from your phone",4,2,40,6,"Later"]],
+ns:"Median time-to-play in group sessions (lower is better)",sup:["Couch Mode sessions per week","Completion rate of group picks","Thumbs-up rate on solo recommendations"],guard:["Total viewing hours","Wrong-profile complaints","Any maturity-setting slip on kids' profiles"],
+exp:"Test on TVs in households with two or more active profiles. Hypothesis: within 4 weeks, Couch Mode cuts time-to-play in group sessions and improves solo recommendation quality.",
+roll:[["Test","Households with 2+ active profiles"],["Expand","More TV platforms and markets"],["Launch","Everyone, plus groups of three or more"]],
+risks:[["Seeing each other's tastes feels invasive","Show only blended picks and match bars, never anyone's history"],["Extra steps before watching","Remember regular pairs so it's one tap"],["Blended picks feel bland","The turn slider and match bars stop picks becoming lowest-common-denominator"]],
+val:"Run a one-week diary study with 8 households: every time they watch together, they log whose profile they used and how long they took to choose. If choosing is already quick, the real pain is profile pollution, and I'd lead with protected profiles.",
+src:[["Digital Trends: Netflix exec on shared \"Venn diagram\" profiles","https://digitaltrends.com/movies/netflix-shared-profiles-youtube-news"],["TechCrunch: Netflix tests a Family Profile (2020)","https://techcrunch.com/2020/12/09/streamers-including-netflix-and-cbs-all-access-roll-out-new-family-friendly-features"],["TechCrunch: Netflix's AI Discover tab (Nov 2026)","https://techcrunch.com/2026/11/03/netflixs-new-ai-discover-tab-helps-you-find-something-to-watch-based-on-your-mood/"]]},
+
+instagram:{bg:"var(--rust)",fg:"#fff",tag:"Case study 03 · Instagram",title:"Saved, then Done",line:"Everyone saves posts; almost nobody goes back. A feature that sorts your saves and brings them back when they're useful.",
+meta:[["type","Independent teardown"],["area","Engagement · intent"],["surface","Saved tab, notifications"],["status","Concept + prototype"]],
+g:["People save recipes, places and trip ideas, but saves pile up in one grid and are rarely used again.","Heavy savers who use Instagram to plan food, travel, fitness and shopping.","Saves sort themselves into plans and come back at useful moments, with a \"Tried it\" button to close the loop.","Saves acted on per user per month."],
+ctx:"Instagram added saving in 2016 and, a few months later, private Collections. By then, 46% of users had saved at least one post. To use Collections, you create a folder and choose which posts go in. In 2023, Instagram added collaborative collections so friends can save into a shared folder, for example when planning a trip.",
+read:"Saving is easy; acting on a save is hard. Organising is manual, and nothing brings a save back when it would be useful. A save's value comes when you use it, and right now that depends on the user's memory.",
+users:[["M","Meera, 24","The planner","I save cafés all the time, then forget them when I'm actually out.","Saves 10+ posts a week but rarely opens her saved tab.","#BA3801"],["A","Arjun, 27","The traveller","I had months of Goa saves and still planned the trip from Google.","Saves trip ideas for months but can't find them when it's time to plan.","#4A69B3"]],
+hmw:"How might we turn saves from a graveyard into a to-do list that shows up when it's useful?",
+breaks:[["Manual organising","Sorting into collections takes effort when you save, so most people skip it."],["Out of sight, out of mind","Saves are never brought back, so the intent fades."],["No finish line","There's no way to mark a save as done, so the pile only grows."]],
+before:["Saves pile up in one endless grid","Sorting into collections is manual","Saves never come back on their own"],
+after:["Saves sort themselves into plans","Saves come back at the right time and place","\"Tried it\" clears what's done"],
+feats:[["Smart sort","Saves are grouped automatically into plans (recipes, places, trips, workouts) using the post, its location tag and caption. Users can rename or merge groups."],["Moments","Gentle, capped nudges at the right time: a café when you're nearby, recipes on Sunday evening, trip saves the week before you go."],["Tried it ✓","Mark a save as done to clear it, and optionally share a story about it, which brings the loop back to the creator."],["Plan from saves","Turn a group into a shareable plan or a collaborative collection in one tap."]],
+def:"Location-based moments are opt-in only, with a clear \"why am I seeing this\".",
+rice:[["Smart sort of the saved tab",9,2,80,3,"MVP"],["Time-based moments",7,2,60,3,"MVP"],["\"Tried it\" + share story",6,2,60,3,"Later"],["Location-based moments",5,3,40,5,"Later"]],
+ns:"Saves acted on per user per month (opened from a moment, marked Tried it or shared to a plan)",sup:["Weekly visits to the saved tab","Moment tap-through rate","Stories posted from Tried it"],guard:["Notification opt-outs","Location permission revokes","Time in the main feed stays steady"],
+exp:"Start with Smart sort alone as a 50/50 test. Then add time-based moments, capped at two a week, and watch opt-outs closely before trying location.",
+roll:[["Phase 1","Smart sort, 50/50 test"],["Phase 2","Time-based moments, max two a week"],["Phase 3","Opt-in location moments"]],
+risks:[["Location nudges feel creepy","Opt-in only, with one tap to turn off"],["Wrong groupings","Easy rename or move, and the model learns from corrections"],["Notification fatigue","Strict weekly cap, and stop if moments are ignored"]],
+val:"Ask 15 heavy savers to screen-record their saved tab and tell me the last time they acted on a save. Then card-sort 50 of their saves to check that automatic groups match how they'd sort them.",
+src:[["Instagram: new ways to organise your saved posts (2017)","https://about.instagram.com/blog/announcements/introducing-new-ways-to-organize-your-saved-posts"],["TechCrunch: Instagram lets you organise bookmarks into collections","https://techcrunch.com/?p=1477360"],["TechCrunch: Instagram collaborative collections (2023)","https://techcrunch.com/2023/03/29/instagram-now-lets-you-bookmark-posts-with-friends-and-store-them-in-a-dedicated-space"]]}};
+
+const SECS=[["ctx","Context"],["users","Users"],["breaks","The problem"],["ba","Before & after"],["sol","Solution"],["rice","Priorities"],["metrics","Metrics"],["exp","Rollout"],["risks","Risks"],["val","Validate"]];
+function caseHTML(c){
+ const sec=(k,i,body)=>`<div class="sec" id="s-${k}"><h2><em>${String(i+1).padStart(2,"0")}</em>${SECS[i][1]}</h2>${body}</div>`;
+ const sc=c.rice.map(r=>r[1]*r[2]*(r[3]/100)/r[4]),mx=Math.max(...sc);
+ return `<div class="hd" style="background:${c.bg};color:${c.fg}"><span class="kick" style="margin:0">${c.tag}</span><h1>${c.title}</h1><p style="margin:0;max-width:580px">${c.line}</p></div><div class="bd">
+ <div class="meta">${c.meta.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div>
+ <div class="glance">${[["The problem",c.g[0],"#BA3801"],["Who it's for",c.g[1],"#4A69B3"],["My solution",c.g[2],"#E0B93A"],["Success metric",c.g[3],"#1E2A4A"]].map(([t,v,col])=>`<div class="gl" style="--c:${col}"><b><i></i>${t}</b><p>${v}</p></div>`).join("")}</div>
+ <div class="jump">${SECS.map(([k,t])=>`<button type="button" data-jump="s-${k}">${t}</button>`).join("")}</div>
+ ${sec("ctx",0,`<p class="lead">${c.ctx}</p><div class="callout"><b>My read</b>${c.read}</div>`)}
+ ${sec("users",1,`<div class="personas">${c.users.map(u=>`<div class="per"><div class="av" style="background:${u[5]}">${u[0]}</div><b>${u[1]}</b><small>${u[2]}</small><q>${u[3]}</q><p>${u[4]}</p></div>`).join("")}</div><p class="fine">Illustrative personas based on common user complaints.</p><p class="hmw">${c.hmw}</p>`)}
+ ${sec("breaks",2,`<div class="flow">${c.breaks.map((b,i)=>`<div class="fl"><i>${i+1}</i><div><b>${b[0]}</b><span>${b[1]}</span></div></div>`).join("")}</div>`)}
+ ${sec("ba",3,`<div class="ba"><div class="b4"><h4>Today</h4><ul>${c.before.map(x=>`<li><span>${x}</span></li>`).join("")}</ul></div><div class="af"><h4>With my feature</h4><ul>${c.after.map(x=>`<li><span>${x}</span></li>`).join("")}</ul></div></div>`)}
+ ${sec("sol",4,`<div class="feats">${c.feats.map((f,i)=>`<div class="ft"><span class="n">Feature ${i+1}</span><b>${f[0]}</b><p>${f[1]}</p></div>`).join("")}</div><div class="callout"><b>Design choice</b>${c.def}</div>`)}
+ ${sec("rice",5,`<p>I scored each feature with RICE (Reach × Impact × Confidence ÷ Effort). A longer bar means a higher priority.</p><div class="rice">${c.rice.map((r,i)=>`<div class="rc${r[5]==="MVP"?" mvp":""}"><div class="nm"><b>${r[0]}</b><span>R ${r[1]} · I ${r[2]} · C ${r[3]}% · E ${r[4]}</span></div><div class="bw"><s style="width:${Math.max(18,sc[i]/mx*100)}%">${sc[i].toFixed(1)}</s></div><span class="call">${r[5]==="MVP"?"Build first":"Later"}</span></div>`).join("")}</div><p class="fine">All inputs are my estimates.</p>`)}
+ ${sec("metrics",6,`<div class="ns"><i>★</i><div><b>north star metric</b><span>${c.ns}</span></div></div><div class="mcols"><div><h4>Supporting metrics</h4><ul>${c.sup.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>Guardrails: must not get worse</h4><ul>${c.guard.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`)}
+ ${sec("exp",7,`<p>${c.exp}</p><div class="roll">${c.roll.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}</div>`)}
+ ${sec("risks",8,`<div class="rhead"><span>risk</span><i></i><span>how I'd handle it</span></div><div class="risks">${c.risks.map(r=>`<div class="rk"><div class="r">${r[0]}</div><i>→</i><div class="m">${r[1]}</div></div>`).join("")}</div>`)}
+ ${sec("val",9,`<div class="val"><p>${c.val}</p></div>`)}
+ <div class="sec src"><h2>Sources</h2>${c.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join("")}</div>
+ <div class="nextc">${Object.keys(CASES).filter(k=>CASES[k]!==c).map(k=>`<button class="btn fill" data-id="${k}">Next: ${CASES[k].title} →</button>`).join("")}</div></div>`}
+const root=document.documentElement,sb=$("#sheetBody");let last=null;
+function openCase(id,push){const c=CASES[id];if(!c)return;sb.innerHTML=caseHTML(c);
+ root.classList.add("open");document.body.classList.add("lock");$("#sheet").scrollTop=0;$("#close").focus();
+ if(push&&location.hash!=="#"+id+"-case")location.hash=id+"-case"}
+function closeCase(){root.classList.remove("open");document.body.classList.remove("lock");if(location.hash.endsWith("-case"))history.replaceState(null,"",location.pathname+location.search);if(last)last.focus()}
+document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if(j){document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+ const b=e.target.closest("button[data-id]");if(b){if(!root.classList.contains("open"))last=b;openCase(b.dataset.id,true)}});
+$("#close").onclick=closeCase;$("#veil").onclick=closeCase;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("open"))closeCase()});
+const fromHash=()=>{const h=location.hash.slice(1);if(h.endsWith("-case")&&CASES[h.slice(0,-5)])openCase(h.slice(0,-5),false);else if(root.classList.contains("open"))closeCase()};
+window.addEventListener("hashchange",fromHash);fromHash();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
+$$(".rv,.split").forEach(el=>io.observe(el));
+
+/* nav highlight */
+const links=$$("#links a");const map={spotify:"work",netflix:"work",instagram:"work"};
+const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=map[en.target.id]||en.target.id;links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id))}}),{rootMargin:"-45% 0px -50% 0px"});
+["top","about","experience","skills","work","spotify","netflix","instagram","contact"].forEach(id=>navIO.observe(document.getElementById(id)));
+
+/* scroll-linked: progress, timeline, hero shapes */
+const prog=$("#prog"),tl=$("#tline"),rf=$("#railfill"),shapes=$$(".shape");
+let mx=innerWidth/2,my=innerHeight/2,sy=0;
+function onScroll(){sy=scrollY;const h=document.documentElement.scrollHeight-innerHeight;prog.style.scale=`${h>0?sy/h:0} 1`;
+ const r=tl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));rf.style.setProperty("--p",p)}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* cursor + trail + reactions */
+const cur=$("#cur"),ring=$("#ring");let rx=mx,ry=my,lastSpark=0;
+const COLS=["#BA3801","#FFEC89","#4A69B3"];
+function spark(x,y){const s=document.createElement("div");s.className="spark";const sz=6+Math.random()*10,c=COLS[Math.floor(Math.random()*3)],star=Math.random()<.35;
+ s.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;background:${c};border-radius:${star?"2px":"50%"};--dx:${(Math.random()-.5)*60}px;--dy:${20+Math.random()*50}px;--rr:${Math.random()*360}deg`;
+ document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;
+ if(fine&&!reduce){cur.style.transform=`translate(${mx}px,${my}px)`;const t=performance.now();if(t-lastSpark>38){lastSpark=t;spark(mx,my)}}});
+if(!fine&&!reduce)addEventListener("pointerdown",e=>{const r=document.createElement("div");r.className="ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);setTimeout(()=>r.remove(),700)});
+document.addEventListener("pointerover",e=>{ring.classList.toggle("big",!!e.target.closest("a,button,input,.tile,.post,.tk,.pf"))});
+const hero=$("#top");
+function frame(){
+ rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx}px,${ry}px)`;
+ const hr=hero.getBoundingClientRect();
+ if(hr.bottom>0&&!reduce){const cx=(mx/innerWidth-.5),cy=(my/innerHeight-.5);
+  shapes.forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate(${cx*d}px,${cy*d+sy*d*-.004}px) rotate(${cx*d*.4+sy*.05}deg)`});
+  chars.forEach(c=>{const r=c.getBoundingClientRect(),dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2),dist=Math.hypot(dx,dy),f=Math.max(0,1-dist/260);
+   c.style.transform=`translate(${-dx*f*.12}px,${-f*28}px) rotate(${dx*f*.05}deg) scale(${1+f*.12})`;c.style.color=f>.55?"var(--rust)":""})}
+ requestAnimationFrame(frame)}
+if(!reduce)requestAnimationFrame(frame);
+/* intro letter drop */
+if(!reduce)chars.forEach((c,i)=>c.animate([{transform:"translateY(-120%) rotate(-12deg)",opacity:0},{transform:"none",opacity:1}],{duration:700,delay:150+i*60,easing:"cubic-bezier(.2,.9,.3,1.3)",fill:"backwards"}));
+
+/* tilt + spotlight */
+if(fine&&!reduce)$$(".tile,.tilt").forEach(el=>{
+ el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.setProperty("--mx",x*100+"%");el.style.setProperty("--my",y*100+"%");
+  const k=el.classList.contains("tilt")?4:8;el.style.transform=`perspective(900px) rotateX(${(.5-y)*k}deg) rotateY(${(x-.5)*k}deg)`});
+ el.addEventListener("pointerleave",()=>el.style.transform="")});
+
+/* magnetic buttons */
+if(fine&&!reduce)$$(".btn,.logo").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});b.addEventListener("pointerleave",()=>b.style.translate="")});
+}
+</script>
+</body>
+</html>
